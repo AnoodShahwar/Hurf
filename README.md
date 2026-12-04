@@ -149,7 +149,7 @@ Then open **http://localhost:3000**.
 
 ## 🏆 About the Buildathon
 
-Hurf was built for the **DevFest Pakistan 2026 Buildathon** by Google Developer Group Live Pakistan, and it's fully **vibecoded**: built end-to-end with AI assistance. It is deployed on Google Cloud (Cloud Run and Cloud Build) under the buildathon's credit billing account. 💚
+Hurf was built for the **DevFest Pakistan 2026 Buildathon** by Google Developer Group Live Pakistan, and it's fully **vibecoded**: built end-to-end with AI assistance. It is deployed on Google Cloud (Cloud Run and Cloud Build) under the buildathon's credit billing account, and the Gemini API usage is covered by the same Google Cloud credits. 💚
 
 ---
 
@@ -157,13 +157,16 @@ Hurf was built for the **DevFest Pakistan 2026 Buildathon** by Google Developer 
 
 - **Handwriting reads can be wrong.** That's why Hurf asks you to confirm and edit everything before it explains.
 - **Explains only.** Hurf does not replace a doctor or pharmacist.
-- **Free-tier limits.** The live demo runs on free-tier Gemini limits, so it may show a "busy" or daily-limit message.
+- **Usage limits.** The live demo runs on a limited Gemini quota, so under heavy traffic it may show a "busy" or daily-limit message. Hurf retries automatically and falls back to a backup model.
 - **Urdu is AI-generated** and has not been professionally reviewed.
+- **No data is stored.** Prescription photos are sent for processing only; Hurf does not keep a history.
 
-## 🗺️ Not Built Yet
+## 🗺️ Next Steps
 
-- [ ] Sign-in
-- [ ] Saved prescription history
+- [ ] Sign-in and saved prescription history (Firestore)
+- [ ] Verification step: check each read medicine name against a list of known Pakistani brands and generics, and flag mismatches before asking the user to confirm
+- [ ] Translate the "Likely active ingredient" line in Urdu mode
+- [ ] Professional review of the Urdu explanations
 
 ---
 
