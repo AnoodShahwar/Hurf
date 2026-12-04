@@ -8,7 +8,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Try_Hurf-0F6B5E?style=for-the-badge)](https://hurf-504563075570.europe-west1.run.app)
 [![Platform](https://img.shields.io/badge/Works_on-Web_%26_Phone-0F6B5E?style=for-the-badge)](https://hurf-504563075570.europe-west1.run.app)
-[![Built for](https://img.shields.io/badge/Built_for-DevFast_Buildathon_2026-0F6B5E?style=for-the-badge)](#-about-the-buildathon)
+[![Built for](https://img.shields.io/badge/Built_for-DevFest_Pakistan_Buildathon_2026-0F6B5E?style=for-the-badge)](#-about-the-buildathon)
 [![Deployed on](https://img.shields.io/badge/Deployed_on-Google_Cloud_Run-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](https://hurf-504563075570.europe-west1.run.app)
 
 <br/>
@@ -44,10 +44,10 @@ Anyone who has held a doctor's prescription knows the feeling: a scribble of sho
 | 🕐 | **Dosing decoded** | Turns patterns like `1+0+1` into "1 tablet in the morning and 1 at night". |
 | 🏷️ | **Honest uncertainty** | Active ingredients are shown as *"Likely"*, with a prompt to confirm on the box. |
 | ⚠️ | **Missing info warnings** | If strength or duration isn't written, Hurf says so and tells you to ask your doctor or pharmacist. |
-| 📝 | **Other instructions** | Picks up lab values, weight, clinical notes and advised tests written beside the medicines. |
+| 📝 | **Other instructions** | Picks up notes and advised tests written beside the medicines, such as a stool test or a gap between courses. |
 | 🌐 | **English ↔ اردو** | One-tap language toggle with full Urdu (RTL) explanations. |
 | 📋 | **Copy medicine names** | Quickly copy the list to take to a pharmacy or search later. |
-| 🔁 | **Resilient** | Graceful "busy, trying again" retry handling when traffic is high. |
+| 🔁 | **Resilient** | Shows "busy, trying again" messages, retries automatically, and falls back to a backup model when one is busy or out of quota. |
 
 ---
 
@@ -64,6 +64,18 @@ Anyone who has held a doctor's prescription knows the feeling: a scribble of sho
 3. **Confirm**: You check the list. Fix a name, remove a mistake, or add anything missed. Edited items are marked *"Edited by you"*.
 4. **Explain**: For each medicine you get the likely active ingredient, dosing in plain words, what it's generally used for, and common cautions.
 5. **Switch language**: Flip between English and Urdu at any time.
+
+---
+
+## 🤖 How Hurf Uses Agents
+
+Hurf is built around Gemini doing the real work at each step:
+
+- **Reading agent.** A Gemini vision step reads the photo, decides which lines are clear, uncertain, or crossed out, and returns structured results (name, strength, dosing, duration, status) for the app to display.
+- **Explaining agent.** A second Gemini step takes the list *you confirmed* and writes the bilingual explanations: likely active ingredient, dosing in plain words, general use, and cautions.
+- **Human in the loop.** The agent reports what it sees and flags what it is unsure about. The person confirms before anything is explained.
+- **Grounding off on purpose.** Google Search grounding is turned off during reading, so the agent reports what is written and never silently rewrites a medicine name into a more familiar one.
+- **Reliability layer.** The server retries when a model is busy, switches to a backup model when one is unavailable or out of quota, and shows the user what is happening.
 
 ---
 
@@ -104,7 +116,7 @@ Health tools need to be careful, so Hurf is built around a few principles:
 | Layer | Technology |
 |---|---|
 | Backend | Node.js + Express |
-| AI | Google Gemini (reads the handwriting and writes the explanations) |
+| AI | Google Gemini: Gemini 4 Hydrogen as the main model, Gemini 3.6 Flash as backup (reads the handwriting and writes the explanations) |
 | Build & deploy | Google Cloud Build → Google Cloud Run (`europe-west1`) |
 
 ---
@@ -118,22 +130,26 @@ cd Hurf
 
 # 2. Install dependencies
 npm install
+```
 
-# 3. Configure environment
-# Add your Gemini API key (check the code for the exact variable name)
-cp .env.example .env
+3. Create a file named `.env` in the project folder containing one line (use your own Gemini API key, and never commit this file):
 
+```
+GEMINI_API_KEY=your_key_here
+```
+
+```bash
 # 4. Start
 npm start
 ```
 
-Then open **http://localhost:3000** (adjust the port to match your setup).
+Then open **http://localhost:3000**.
 
 ---
 
 ## 🏆 About the Buildathon
 
-Hurf was built for the **DevFast Buildathon 2026**, and it's fully **vibecoded**: built end-to-end with AI assistance, powered by the daily credits provided by the organizers. 💚
+Hurf was built for the **DevFest Pakistan 2026 Buildathon** by Google Developer Group Live Pakistan, and it's fully **vibecoded**: built end-to-end with AI assistance. It is deployed on Google Cloud (Cloud Run and Cloud Build) under the buildathon's credit billing account. 💚
 
 ---
 
@@ -141,6 +157,8 @@ Hurf was built for the **DevFast Buildathon 2026**, and it's fully **vibecoded**
 
 - **Handwriting reads can be wrong.** That's why Hurf asks you to confirm and edit everything before it explains.
 - **Explains only.** Hurf does not replace a doctor or pharmacist.
+- **Free-tier limits.** The live demo runs on free-tier Gemini limits, so it may show a "busy" or daily-limit message.
+- **Urdu is AI-generated** and has not been professionally reviewed.
 
 ## 🗺️ Not Built Yet
 
