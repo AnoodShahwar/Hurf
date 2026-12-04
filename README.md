@@ -117,6 +117,7 @@ Health tools need to be careful, so Hurf is built around a few principles:
 |---|---|
 | Backend | Node.js + Express |
 | AI | Google Gemini: Gemini 4 Hydrogen as the main model, Gemini 3.6 Flash as backup (reads the handwriting and writes the explanations) |
+| Development | Google Antigravity (AI-assisted coding) |
 | Build & deploy | Google Cloud Build → Google Cloud Run (`europe-west1`) |
 
 ---
@@ -149,7 +150,7 @@ Then open **http://localhost:3000**.
 
 ## 🏆 About the Buildathon
 
-Hurf was built for the **DevFest Pakistan 2026 Buildathon** by Google Developer Group Live Pakistan, and it's fully **vibecoded**: built end-to-end with AI assistance. It is deployed on Google Cloud (Cloud Run and Cloud Build) under the buildathon's credit billing account, and the Gemini API usage is covered by the same Google Cloud credits. 💚
+Hurf was built for the **DevFest Pakistan 2026 Buildathon** by Google Developer Group Live Pakistan, and it's fully **vibecoded**: built end-to-end with AI assistance, using **Google Antigravity** as a development tool. It is deployed on Google Cloud (Cloud Run and Cloud Build) under the buildathon's credit billing account, and the Gemini API usage is covered by the same Google Cloud credits. 💚
 
 ---
 
