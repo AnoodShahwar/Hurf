@@ -1,0 +1,19 @@
+{
+  "name": "hurf",
+  "version": "1.0.0",
+  "description": "Hurf - Phone-friendly web app to read handwritten prescriptions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

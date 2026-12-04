@@ -1,0 +1,795 @@
+/* Reset and base mobile-first styling */
+:root {
+  --green-primary: #0f6b5d;     /* Deep teal-green for main buttons & headers (high contrast for white text) */
+  --green-primary-dark: #0a5247;
+  --green-ink: #122620;         /* Dark forest text */
+  --green-muted: #4b635b;       /* Muted label text */
+  --green-tint: #eef7f3;        /* Light green tint for cards & info boxes */
+  --green-tint-strong: #dff2ea; /* Slightly richer mint tint for accents/wave */
+  --green-border: #cde5da;      /* Soft green card border */
+  --page-bg: #f6fbf9;           /* Clean mint-white app background */
+  --card-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #e6f2ed;
+  color: var(--green-ink);
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+/* Keep the app centered and phone-sized even on desktop */
+.app {
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--page-bg);
+  box-shadow: 0 0 28px rgba(15, 107, 93, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 24px;
+}
+
+/* ==================== 1. HOME SCREEN ==================== */
+.home-screen {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 44px;
+  /* Soft curved green wave at the very bottom like the mockup */
+  background:
+    radial-gradient(120% 80px at 50% 100%, var(--green-tint-strong) 0%, var(--green-tint-strong) 70%, transparent 71%),
+    var(--page-bg);
+}
+
+.home-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding-top: 8px;
+}
+
+.brand-header {
+  display: flex;
+  justify-content: center;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-pill-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.brand-name {
+  font-size: 2.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--green-primary);
+}
+
+.brand-sparkles {
+  width: 18px;
+  height: 26px;
+}
+
+.hero-illustration {
+  display: flex;
+  justify-content: center;
+  margin: 2px 0;
+}
+
+.hero-svg {
+  width: 216px;
+  height: auto;
+}
+
+.button-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  width: 100%;
+  min-height: 54px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-with-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-icon {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background-color: var(--green-primary);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(15, 107, 93, 0.22);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--green-primary-dark);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--green-primary);
+  border: 1.5px solid var(--green-border);
+  box-shadow: 0 2px 6px rgba(15, 107, 93, 0.06);
+}
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--green-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--green-border);
+}
+
+.info-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--green-tint);
+  border: 1px solid var(--green-border);
+  border-radius: 16px;
+  padding: 13px 14px;
+  font-size: 0.92rem;
+  color: var(--green-ink);
+  margin-top: 4px;
+}
+
+.info-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--green-primary);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.error-box {
+  padding: 14px;
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+  font-size: 0.95rem;
+}
+
+.error-message {
+  margin-bottom: 10px;
+}
+
+.btn-retry {
+  background-color: #991b1b;
+  color: #ffffff;
+  min-height: 46px;
+  font-size: 0.98rem;
+}
+
+/* ==================== SHARED TOP HEADER ==================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 14px;
+}
+
+.top-bar-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--green-ink);
+  text-align: center;
+}
+
+.top-bar-spacer,
+.icon-nav-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-nav-btn {
+  border: none;
+  background-color: var(--green-tint);
+  color: var(--green-primary);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.icon-nav-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ==================== 2. LOADING SCREEN ==================== */
+.loading-card {
+  background: var(--card-bg);
+  border: 1px solid var(--green-border);
+  border-radius: 18px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(15, 107, 93, 0.08);
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid var(--green-tint-strong);
+  border-top-color: var(--green-primary);
+  border-radius: 50%;
+  margin: 18px auto 12px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--green-ink);
+}
+
+.loading-hint {
+  color: var(--green-muted);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ==================== STICKY FOOTER SCREENS ==================== */
+.screen-with-sticky {
+  padding-bottom: 0;
+}
+
+.screen-scroll-body {
+  flex: 1;
+  padding-bottom: 18px;
+}
+
+.sticky-footer {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -16px;
+  padding: 12px 16px 16px;
+  background: linear-gradient(180deg, rgba(246, 251, 249, 0.88) 0%, var(--page-bg) 24%);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--green-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-text-action {
+  background: none;
+  border: none;
+  color: var(--green-primary);
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+/* ==================== 3. CONFIRM SCREEN ==================== */
+.photo-card {
+  background: var(--card-bg);
+  border: 1px solid var(--green-border);
+  border-radius: 18px;
+  padding: 8px;
+  box-shadow: 0 2px 10px rgba(15, 107, 93, 0.07);
+  margin-bottom: 18px;
+}
+
+.photo-preview {
+  display: block;
+  width: 100%;
+  max-height: 230px;
+  object-fit: contain;
+  border-radius: 12px;
+  background-color: var(--green-tint);
+}
+
+.section-block {
+  margin-bottom: 16px;
+}
+
+.section-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--green-ink);
+  margin-bottom: 10px;
+}
+
+.medicines-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Rounded medicine row card */
+.medicine-row {
+  background: var(--card-bg);
+  border: 1.5px solid var(--green-border);
+  border-radius: 16px;
+  padding: 13px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(15, 107, 93, 0.04);
+}
+
+.medicine-row.status-please_check {
+  border-color: #fdba74;
+  background-color: #fffaf3;
+}
+
+/* Crossed-out medicines appear greyed out */
+.medicine-row.status-crossed_out {
+  background-color: #eef2f3;
+  border-color: #cbd5e1;
+  color: #64748b;
+  opacity: 0.68;
+}
+
+.medicine-row.status-crossed_out .medicine-name,
+.medicine-row.status-crossed_out .medicine-details {
+  text-decoration: line-through;
+}
+
+.row-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.medicine-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.medicine-name {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--green-ink);
+  word-break: break-word;
+}
+
+.medicine-details {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--green-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+/* Status chips: distinct from deep teal-green primary (#0f6b5d) */
+.status-badge {
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+/* Light green for OK */
+.badge-ok {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* Orange for Please check */
+.badge-please_check {
+  background-color: #ffedd5;
+  color: #c2410c;
+  border: 1px solid #fdba74;
+}
+
+/* Grey for Crossed out */
+.badge-crossed_out {
+  background-color: #e2e8f0;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+/* Small label for user-edited / user-added medicines */
+.badge-edited {
+  background-color: var(--green-tint-strong);
+  color: var(--green-primary);
+  border: 1px solid var(--green-border);
+}
+
+.medicine-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.medicine-row-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-chip-edit {
+  background-color: var(--green-tint);
+  color: var(--green-primary);
+  border: 1px solid var(--green-border);
+}
+
+.btn-chip-remove {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.btn-add-medicine {
+  margin-top: 10px;
+  min-height: 48px;
+  font-size: 0.96rem;
+  border-style: dashed;
+}
+
+/* Inline edit card on Confirm screen */
+.medicine-row.is-editing {
+  flex-direction: column;
+  gap: 10px;
+  border-color: var(--green-primary);
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 107, 93, 0.1);
+}
+
+.edit-form-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.edit-field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--green-muted);
+}
+
+.edit-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1.5px solid var(--green-border);
+  border-radius: 10px;
+  font-size: 0.96rem;
+  font-family: inherit;
+  color: var(--green-ink);
+  background-color: var(--page-bg);
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: var(--green-primary);
+  background-color: #ffffff;
+}
+
+.edit-validation {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #991b1b;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.edit-actions .btn {
+  min-height: 44px;
+  font-size: 0.95rem;
+}
+
+.instructions-card {
+  background-color: var(--green-tint);
+  border: 1px solid var(--green-border);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.instructions-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.instructions-card-header h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--green-ink);
+}
+
+.instructions-list {
+  padding-left: 34px;
+  font-size: 0.92rem;
+  color: var(--green-ink);
+}
+
+.instructions-list li + li {
+  margin-top: 5px;
+}
+
+.empty-note {
+  background: var(--card-bg);
+  border: 1px dashed var(--green-border);
+  border-radius: 14px;
+  padding: 13px;
+  color: var(--green-muted);
+  font-size: 0.92rem;
+}
+
+.instructions-card .empty-note {
+  background: transparent;
+  border: none;
+  padding: 2px 0 0 34px;
+}
+
+#confirm-error-box {
+  margin-bottom: 14px;
+}
+
+/* ==================== 4. EXPLAIN SCREEN ==================== */
+.explain-lang-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  background-color: var(--green-tint-strong);
+  padding: 4px;
+  border-radius: 999px;
+  gap: 4px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--green-ink);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lang-btn.active {
+  background-color: var(--green-primary);
+  color: #ffffff;
+}
+
+/* Urdu typography (Nastaliq / Arabic-script friendly line height and RTL support) */
+.urdu-font,
+#explain-content[dir="rtl"] {
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", "Segoe UI",
+    Tahoma, sans-serif;
+}
+
+#explain-content[dir="rtl"] {
+  text-align: right;
+  line-height: 2;
+}
+
+#explain-content[dir="rtl"] .instructions-list {
+  padding-left: 0;
+  padding-right: 34px;
+}
+
+#explain-content[dir="rtl"] .instructions-card .empty-note {
+  padding: 2px 34px 0 0;
+}
+
+.explain-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.explain-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--green-border);
+  border-radius: 18px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(15, 107, 93, 0.05);
+}
+
+.explain-card.uncertain {
+  border-color: #fdba74;
+  background-color: #fffaf3;
+}
+
+.explain-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--green-tint);
+}
+
+.explain-card-titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.explain-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.explain-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--green-ink);
+}
+
+.explain-alt-name {
+  font-size: 0.96rem;
+  color: var(--green-muted);
+}
+
+.likely-pill {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: var(--green-tint);
+  color: var(--green-primary);
+  border: 1px solid var(--green-border);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.uncertain-banner {
+  background-color: #ffedd5;
+  color: #9a3412;
+  border: 1px solid #fdba74;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.explain-field {
+  margin-top: 10px;
+}
+
+.explain-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--green-muted);
+}
+
+#explain-content[dir="rtl"] .explain-label {
+  font-size: 0.88rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.explain-value {
+  margin-top: 2px;
+  font-size: 0.95rem;
+  color: var(--green-ink);
+}
+
+/* Warm warning footer matching Screen 3 */
+.disclaimer-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #fef3c7;
+  border: 1px solid #fcd34d;
+  color: #78350f;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.disclaimer-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}

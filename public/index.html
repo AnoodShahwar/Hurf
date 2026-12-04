@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Makes the layout fit phone screens properly without zooming out -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hurf — Prescription Reader</title>
+    <!-- Urdu-capable webfont (falls back gracefully to system Urdu/Arabic fonts offline) -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <!-- ==================== 1. HOME SCREEN ==================== -->
+      <section id="home-screen" class="screen home-screen">
+        <div class="home-body">
+          <!-- Hurf logo with pill icon -->
+          <header class="brand-header">
+            <div class="brand-lockup">
+              <svg class="brand-pill-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <g transform="rotate(-38 18 18)">
+                  <rect
+                    x="10"
+                    y="4"
+                    width="16"
+                    height="28"
+                    rx="8"
+                    fill="#FFFFFF"
+                    stroke="#0F6B5D"
+                    stroke-width="2.4"
+                  />
+                  <path
+                    d="M11.2 18H24.8V24C24.8 27.7555 21.7555 30.8 18 30.8C14.2445 30.8 11.2 27.7555 11.2 24V18Z"
+                    fill="#0F6B5D"
+                  />
+                </g>
+              </svg>
+              <h1 class="brand-name">Hurf</h1>
+              <svg class="brand-sparkles" viewBox="0 0 20 28" fill="none" aria-hidden="true">
+                <path d="M3 8L11 4M4 15L14 15M3 22L11 26" stroke="#0F6B5D" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+          </header>
+
+          <!-- Rx prescription + camera illustration matching mockup -->
+          <div class="hero-illustration" aria-hidden="true">
+            <svg class="hero-svg" viewBox="0 0 240 190" fill="none">
+              <path
+                d="M36 96C26 55 62 24 114 22C168 20 210 46 212 94C214 142 169 170 116 168C62 166 46 137 36 96Z"
+                fill="#DFF2EA"
+              />
+              <g transform="rotate(-6 115 95)">
+                <rect
+                  x="64"
+                  y="32"
+                  width="96"
+                  height="118"
+                  rx="12"
+                  fill="#F7FCFA"
+                  stroke="#0F6B5D"
+                  stroke-width="2.6"
+                />
+                <text
+                  x="78"
+                  y="68"
+                  fill="#0F6B5D"
+                  font-family="Georgia, serif"
+                  font-size="24"
+                  font-weight="700"
+                >
+                  Rx
+                </text>
+                <line x1="78" y1="84" x2="142" y2="84" stroke="#9ACBB9" stroke-width="3" stroke-linecap="round" />
+                <line x1="78" y1="98" x2="136" y2="98" stroke="#9ACBB9" stroke-width="3" stroke-linecap="round" />
+                <line x1="78" y1="112" x2="124" y2="112" stroke="#9ACBB9" stroke-width="3" stroke-linecap="round" />
+                <line x1="78" y1="126" x2="118" y2="126" stroke="#9ACBB9" stroke-width="3" stroke-linecap="round" />
+              </g>
+              <!-- Sparkle lines near top-right of card -->
+              <path d="M174 52L186 44M179 66L194 64M177 80L190 85" stroke="#0F6B5D" stroke-width="2.4" stroke-linecap="round" />
+              <!-- Camera badge -->
+              <circle cx="158" cy="126" r="24" fill="#0F6B5D" />
+              <rect x="145" y="118" width="26" height="18" rx="4" fill="#FFFFFF" />
+              <path d="M152 118L154.5 114H161.5L164 118H152Z" fill="#FFFFFF" />
+              <circle cx="158" cy="127" r="4.5" fill="#0F6B5D" />
+            </svg>
+          </div>
+
+          <!-- Hidden file inputs triggered by the two large buttons below -->
+          <!-- capture="environment" tells mobile phones to open the back camera -->
+          <input id="camera-input" type="file" accept="image/*" capture="environment" hidden />
+          <!-- Without "capture", phones open the photo gallery / file picker -->
+          <input id="gallery-input" type="file" accept="image/*" hidden />
+
+          <div class="button-stack home-actions">
+            <button id="take-photo-btn" type="button" class="btn btn-primary btn-with-icon">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M4 8.5A2.5 2.5 0 0 1 6.5 6H8l1.4-2h5.2L16 6h1.5A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-9Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <circle cx="12" cy="13" r="3.2" stroke="currentColor" stroke-width="2" />
+              </svg>
+              <span>Take photo</span>
+            </button>
+
+            <div class="or-divider" aria-hidden="true">
+              <span>or</span>
+            </div>
+
+            <button id="gallery-btn" type="button" class="btn btn-secondary btn-with-icon">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="2" />
+                <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" />
+                <path d="M5 17l4.5-4.5 3.5 3.5 2.5-2.5L19 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Choose from gallery</span>
+            </button>
+          </div>
+
+          <!-- Shown if uploading or reading the photo fails, with a Retry button -->
+          <div id="error-box" class="error-box" hidden>
+            <p id="error-message" class="error-message"></p>
+            <button id="retry-btn" type="button" class="btn btn-retry">
+              Retry
+            </button>
+          </div>
+
+          <!-- Info note card matching the mockup's bottom card -->
+          <div class="info-banner" role="note">
+            <span class="info-badge" aria-hidden="true">i</span>
+            <p>Take or choose a photo of a handwritten prescription. Hurf explains only.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. LOADING SCREEN ==================== -->
+      <section id="loading-screen" class="screen" hidden>
+        <header class="top-bar">
+          <span class="top-bar-spacer" aria-hidden="true"></span>
+          <h2 class="top-bar-title">Reading</h2>
+          <span class="top-bar-spacer" aria-hidden="true"></span>
+        </header>
+
+        <div class="loading-card">
+          <img id="loading-preview" class="photo-preview" alt="Selected prescription" />
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="loading-text" class="loading-text">Reading prescription...</p>
+          <p id="loading-hint" class="loading-hint">Please wait a few seconds.</p>
+        </div>
+      </section>
+
+      <!-- ==================== 3. CONFIRM SCREEN ==================== -->
+      <section id="confirm-screen" class="screen screen-with-sticky" hidden>
+        <header class="top-bar">
+          <button id="back-btn" type="button" class="icon-nav-btn" aria-label="New photo">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <h2 class="top-bar-title">Confirm</h2>
+          <span class="top-bar-spacer" aria-hidden="true"></span>
+        </header>
+
+        <div class="screen-scroll-body">
+          <!-- Shows the prescription photo so the user can compare it with the list -->
+          <div class="photo-card">
+            <img id="confirm-photo" class="photo-preview" alt="Prescription photo" />
+          </div>
+
+          <!-- One rounded card per medicine returned by the backend -->
+          <section class="section-block">
+            <h3 class="section-heading">Hurf read these medicines:</h3>
+            <div id="medicines-list" class="medicines-list"></div>
+            <button id="add-medicine-btn" type="button" class="btn btn-secondary btn-add-medicine btn-with-icon">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <span>Add a medicine Hurf missed</span>
+            </button>
+          </section>
+
+          <!-- Other instructions card matching mockup -->
+          <section class="section-block instructions-card">
+            <div class="instructions-card-header">
+              <span class="info-badge" aria-hidden="true">i</span>
+              <h3>Other instructions:</h3>
+            </div>
+            <ul id="instructions-list" class="instructions-list"></ul>
+          </section>
+
+          <!-- Error box shown if explaining fails -->
+          <div id="confirm-error-box" class="error-box" hidden>
+            <p id="confirm-error-message" class="error-message"></p>
+            <button id="explain-retry-btn" type="button" class="btn btn-retry">
+              Retry
+            </button>
+          </div>
+        </div>
+
+        <!-- Sticky bottom actions matching the mockup's sticky Continue button -->
+        <div class="sticky-footer">
+          <button id="continue-btn" type="button" class="btn btn-primary btn-with-icon">
+            <span>Looks right, continue</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-5-5l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button id="scan-another-btn" type="button" class="btn-text-action">
+            Scan another prescription
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 4. EXPLAIN SCREEN ==================== -->
+      <section id="explain-screen" class="screen screen-with-sticky" hidden>
+        <header class="top-bar">
+          <button id="explain-back-btn" type="button" class="icon-nav-btn" aria-label="Back to confirm">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <h2 class="top-bar-title">Explanation</h2>
+          <button id="explain-scan-another-btn" type="button" class="icon-nav-btn" aria-label="Scan another prescription" title="Scan another prescription">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </header>
+
+        <!-- English / اردو segmented toggle matching Screen 3 -->
+        <div class="explain-lang-row">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button id="lang-en-btn" type="button" class="lang-btn active">
+              English
+            </button>
+            <button id="lang-ur-btn" type="button" class="lang-btn urdu-font" lang="ur">
+              اردو
+            </button>
+          </div>
+        </div>
+
+        <div class="screen-scroll-body">
+          <!-- Bilingual content container (switches dir="ltr" / dir="rtl" with toggle) -->
+          <div id="explain-content" dir="ltr" lang="en">
+            <div id="explain-cards" class="explain-cards"></div>
+
+            <section id="explain-instructions-block" class="section-block instructions-card">
+              <div class="instructions-card-header">
+                <span class="info-badge" aria-hidden="true">i</span>
+                <h3 id="explain-instructions-heading">Other instructions</h3>
+              </div>
+              <ul id="explain-instructions-list" class="instructions-list"></ul>
+            </section>
+          </div>
+        </div>
+
+        <!-- Sticky bottom bar with Copy button + safety disclaimer matching Screen 3 -->
+        <div class="sticky-footer">
+          <button id="copy-names-btn" type="button" class="btn btn-primary btn-with-icon">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2" />
+              <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <span id="copy-names-label">Copy medicine names</span>
+          </button>
+
+          <div class="disclaimer-banner" role="note">
+            <svg class="disclaimer-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4L2.8 20h18.4L12 4Z" fill="#F59E0B" stroke="#92400E" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M12 10v4.5" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+              <circle cx="12" cy="17.2" r="1.1" fill="#1F2937" />
+            </svg>
+            <p>Hurf explains only. Confirm everything with your doctor or pharmacist.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
